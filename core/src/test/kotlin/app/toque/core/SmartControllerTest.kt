@@ -587,6 +587,21 @@ class SmartControllerTest {
         assertEquals(1, b.tx.count { it.opcode == Mcs.OP_SCALE })
     }
 
+    @Test fun garbageWeightSpikeDoesNotMoveTheReportedWeight() {
+        val b = SmartBench().ready()
+        b.board.contentWeightG = 200
+        b.step(400)
+        assertEquals(200, b.snap.weightG)
+        // Pic parasite d'un instant (poids irréaliste, issue #2) : le poids affiché ne bouge pas.
+        b.board.contentWeightG = 317_195_008
+        b.step(200)
+        assertEquals(200, b.snap.weightG)
+        // Le poids réaliste suivant est bien pris en compte.
+        b.board.contentWeightG = 250
+        b.step(400)
+        assertEquals(250, b.snap.weightG)
+    }
+
     @Test fun userStopIsImmediate() {
         val b = SmartBench().ready()
         assertTrue(b.c.startJob(Programs.manual(3, 0, cw, 60_000)).ok)

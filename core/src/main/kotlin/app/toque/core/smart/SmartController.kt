@@ -158,6 +158,8 @@ class SmartController(private val clock: Clock, var config: SmartConfig = SmartC
     }
 
     var latest: McsTelemetry? = null
+    /** Dernier poids réaliste reçu (grammes) : voir [McsTelemetry.weightPlausible]. */
+    private var lastWeightG = 0
         private set
     private var latestAtMs = Long.MIN_VALUE / 4
 
@@ -250,6 +252,8 @@ class SmartController(private val clock: Clock, var config: SmartConfig = SmartC
         rxFrames++
         latest = t
         latestAtMs = now
+        // On garde le dernier poids réaliste : une trame parasite ne doit pas faire sauter le poids.
+        if (t.weightPlausible) lastWeightG = t.weightGrams!!.toInt()
 
         val expected = sent[t.frame.sequence]
         if (expected != null) {
@@ -959,7 +963,7 @@ class SmartController(private val clock: Clock, var config: SmartConfig = SmartC
             // Le Smart ne mesure pas le régime : vitesse et chauffe sont l'écho de la commande.
             rpm = 0,
             speedLevel = t?.uiSpeed ?: 0,
-            weightG = t?.weightGrams?.toInt() ?: 0,
+            weightG = if (t == null) 0 else lastWeightG,
             scaleStable = t?.scaleStable ?: false,
             scaleState = if (t?.scaleOverload == true) "overload" else "",
             lidOpen = t?.lidOpen ?: false,

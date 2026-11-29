@@ -2,6 +2,24 @@
 
 🇫🇷 Français, puis 🇬🇧 English.
 
+## 1.5.1
+
+### Balance plus fiable
+
+* L'appli ignore maintenant les poids irréalistes (au-delà de 10 kg ou en dessous de −1 kg) venus
+  d'une trame parasite de la base, et garde le dernier poids valable. Fini l'écran qui se rallumait
+  tout seul au repos, et la pesée, l'écran Balance et l'envoi MQTT ne sautent plus sur un pic d'un
+  instant. Diagnostic détaillé et piste du correctif par @ShonoxyX (issue #2), merci à lui !
+
+🇬🇧
+
+### More reliable scale
+
+* The app now ignores implausible weights (over 10 kg or below −1 kg) from a stray board frame and
+  keeps the last valid weight. No more screen waking up on its own at rest, and weighing, the Scale
+  screen and the MQTT export no longer jump on a one-off spike. Detailed diagnosis and fix lead by
+  @ShonoxyX (issue #2), thanks!
+
 ## 1.5.0
 
 ### ⭐ Éditeur de recettes, depuis ton téléphone ou ton ordinateur
