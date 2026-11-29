@@ -2,6 +2,22 @@
 
 🇫🇷 Français, puis 🇬🇧 English.
 
+## 1.5.2
+
+### Balance : réveils d'écran, suite
+
+* En plus du filtre de la 1.5.1, un réveil « balance » n'est compté qu'après deux lectures qui
+  confirment le même changement. Un pic d'un instant, même avec une valeur d'apparence réaliste, ne
+  réveille plus l'écran au repos. Toujours grâce au suivi de @ShonoxyX (issue #2).
+
+🇬🇧
+
+### Scale: screen wakes, continued
+
+* On top of the 1.5.1 filter, a "scale" wake is only counted after two readings confirm the same
+  change. A one-off spike, even with a realistic-looking value, no longer wakes the screen at rest.
+  Still thanks to @ShonoxyX's follow-up (issue #2).
+
 ## 1.5.1
 
 ### Balance plus fiable
