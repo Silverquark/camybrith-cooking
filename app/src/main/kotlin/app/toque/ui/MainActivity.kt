@@ -64,6 +64,8 @@ class MainActivity : Activity() {
     /** Le geste qui réveille l'écran ne doit pas aussi appuyer sur un bouton. */
     private var swallowGesture = false
     private var lastWeightG = Int.MIN_VALUE
+    /** Poids en attente de confirmation : un changement ne réveille qu'après deux lectures d'accord. */
+    private var pendingWeightG = Int.MIN_VALUE
     private var lastLidOpen: Boolean? = null
     private val sleepCheck = object : Runnable {
         override fun run() {
@@ -310,9 +312,28 @@ class MainActivity : Activity() {
     private fun dispatchSnapshot(s: Snapshot) {
         // Quelqu'un pèse, ouvre le couvercle, ou une cuisson tourne : ce n'est pas l'inactivité.
         // La balance bouge de quelques grammes au repos : seul un vrai ajout ou retrait compte.
-        val weighing = lastWeightG != Int.MIN_VALUE && kotlin.math.abs(s.weightG - lastWeightG) >= WAKE_WEIGHT_G
+        // Un changement n'est réel que confirmé par la lecture suivante : un pic d'un instant (trame
+        // parasite, issue #2) ne réveille jamais l'écran, même si sa valeur a l'air réaliste.
+        val w = s.weightG
+        var weighing = false
+        when {
+            lastWeightG == Int.MIN_VALUE -> lastWeightG = w
+            kotlin.math.abs(w - lastWeightG) >= WAKE_WEIGHT_G -> {
+                if (pendingWeightG != Int.MIN_VALUE && kotlin.math.abs(w - pendingWeightG) < WAKE_WEIGHT_G) {
+                    weighing = true
+                    lastWeightG = w
+                    pendingWeightG = Int.MIN_VALUE
+                } else {
+                    pendingWeightG = w // à confirmer par la lecture suivante
+                }
+            }
+            else -> {
+                // Retour près du poids de référence : le changement n'a pas tenu.
+                pendingWeightG = Int.MIN_VALUE
+                lastWeightG = w
+            }
+        }
         val lid = lastLidOpen != null && lastLidOpen != s.lidOpen
-        lastWeightG = s.weightG
         lastLidOpen = s.lidOpen
         when {
             s.busy -> wakeScreen("cuisson en cours")
