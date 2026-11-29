@@ -67,6 +67,10 @@ These mistakes have already cost other people their robot. Read them again befor
   > Newer A1 units on **V01.00.95** (made late 2022 and after) have a locked boot: SP Flash Tool
   > and mtkclient are refused, this guide's method doesn't work. The **SKMS 1200 C1** (Allwinner
   > R818 board) has no known root method yet either.
+  >
+  > How to spot a locked unit: if SP Flash Tool stops at **STATUS_BROM_CMD_SEND_DA_FAIL**, or
+  > mtkclient at **DA_IMAGE_SIG_VERIFY_FAIL (0x2001)**, secure boot is on and you should stop there.
+  > No known software workaround (it would need the vendor's signing key).
 * A **Windows 10 or 11 PC** with about **6 GB of free space**. SP Flash Tool, the tool that reads
   and writes the robot's memory, only exists for Windows (and Linux).
 * A **USB-A male to USB-A male** cable, preferably **USB 2.0** (a few euros). Careful: many
