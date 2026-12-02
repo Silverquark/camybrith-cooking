@@ -26,7 +26,7 @@ enum class Section(val icon: Icon.Kind, private val fr: String) {
     HOME(Icon.Kind.HOME, trKey("Accueil")),
     RECIPES(Icon.Kind.BOOK, trKey("Recettes")),
     THERMOMIX(Icon.Kind.HAT, trKey("Thermomix")),
-    MANUAL(Icon.Kind.POT, trKey("Cuisson")),
+    MANUAL(Icon.Kind.POT, trKey("Cuisiner")),
     PROGRAMS(Icon.Kind.GRID, trKey("Programmes")),
     SCALE(Icon.Kind.SCALE, trKey("Balance")),
     SETTINGS(Icon.Kind.SLIDERS, trKey("Réglages"));
