@@ -17,6 +17,7 @@ import android.widget.TextView
 import app.toque.Prefs
 import app.toque.Sounds
 import app.toque.core.machine.RootShell
+import app.toque.core.ring.KnobDebounce
 import app.toque.recipes.FileImport
 import app.toque.ToqueApp
 import app.toque.core.i18n.I18n
@@ -143,6 +144,8 @@ class MainActivity : Activity() {
         private set
     private var toastView: View? = null
     private var lastKnobMs = 0L
+    /** Crans parasites de la molette tournée vite (voir [KnobDebounce]). */
+    private val knobFilter = KnobDebounce()
     var knobListener: ((KeyEvent) -> Unit)? = null
 
     val prefs: Prefs get() = app.prefs
@@ -494,8 +497,13 @@ class MainActivity : Activity() {
             }
             val s = current
             if (s != null && currentFocus !is android.widget.EditText) {
-                if (left && s.onKnob(-1)) return true
-                if (right && s.onKnob(1)) return true
+                if (left || right) {
+                    val steps = knobFilter.feed(if (right) 1 else -1, event.eventTime)
+                    if (steps == 0) return true
+                    var handled = false
+                    repeat(kotlin.math.abs(steps)) { handled = s.onKnob(if (steps > 0) 1 else -1) || handled }
+                    if (handled) return true
+                }
                 if (press && s.onKnobPress()) return true
             }
         }
