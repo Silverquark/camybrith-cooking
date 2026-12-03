@@ -12,6 +12,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import app.toque.Prefs
+import app.toque.core.i18n.I18n
 import app.toque.core.i18n.tr
 import app.toque.core.i18n.trKey
 import app.toque.core.machine.JobState
@@ -21,17 +22,21 @@ import app.toque.core.machine.RobotModel
 import app.toque.core.machine.Snapshot
 import app.toque.core.machine.TemperatureTable
 
-/** Grandes parties de l'appli, une par entrée de la barre de navigation. */
-enum class Section(val icon: Icon.Kind, private val fr: String) {
+/**
+ * Grandes parties de l'appli, une par entrée de la barre de navigation.
+ * [menuKey] : clé de traduction propre au menu, quand le texte français sert ailleurs avec un autre
+ * sens (« Cuisson » est aussi le repère de 60 à 99 °C). Sans traduction, on retombe sur [fr].
+ */
+enum class Section(val icon: Icon.Kind, private val fr: String, private val menuKey: String? = null) {
     HOME(Icon.Kind.HOME, trKey("Accueil")),
     RECIPES(Icon.Kind.BOOK, trKey("Recettes")),
     THERMOMIX(Icon.Kind.HAT, trKey("Thermomix")),
-    MANUAL(Icon.Kind.POT, trKey("Cuisson")),
+    MANUAL(Icon.Kind.POT, trKey("Cuisson"), trKey("Cuisson (menu)")),
     PROGRAMS(Icon.Kind.GRID, trKey("Programmes")),
     SCALE(Icon.Kind.SCALE, trKey("Balance")),
     SETTINGS(Icon.Kind.SLIDERS, trKey("Réglages"));
 
-    val label: String get() = tr(fr)
+    val label: String get() = menuKey?.let { I18n.current.texts[it] } ?: tr(fr)
 }
 
 /** Écran de l'appli (vue construite une fois, réutilisée). */
