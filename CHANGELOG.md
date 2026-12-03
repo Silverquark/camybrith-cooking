@@ -2,6 +2,20 @@
 
 🇫🇷 Français, puis 🇬🇧 English.
 
+## 1.5.3
+
+### Molette plus fiable
+
+* Les crans parasites qui partent brièvement dans le sens inverse quand on tourne vite sont filtrés,
+  sans perdre une vraie inversion rapide. Merci à @Silverquark (PR #11).
+
+🇬🇧
+
+### More reliable knob
+
+* Brief stray steps in the opposite direction are filtered when turning quickly, while genuine fast
+  reversals keep all their steps. Thanks to @Silverquark (PR #11).
+
 ## 1.5.2
 
 ### Balance : réveils d'écran, suite
